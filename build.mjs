@@ -49,6 +49,8 @@ function body(md) {
   const html = marked.parse(md)
     .replace(/<h2>([\s\S]*?)<\/h2>/g, (_, t) => { toc.push(t); return `<h2 id="s${toc.length}">${t}</h2>` })
     .replace(/<table>/g, '<div class="tbl" tabindex="0"><table>').replace(/<\/table>/g, '</table></div>')
+    // 태그 밖의 전화번호를 눌러서 걸 수 있게 합니다.
+    .replace(/<[^>]*>|\b0\d{1,3}-\d{3,4}-\d{4}\b/g, x => x[0] === '<' ? x : `<a class="tel" href="tel:${x.replaceAll('-', '')}">${x}</a>`)
   return { html, toc }
 }
 
